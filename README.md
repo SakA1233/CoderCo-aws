@@ -41,7 +41,7 @@ Set up the foundational VPC with a custom CIDR block.
 
 **Screenshot:** `Custom_VPC_showing_the_CIDR_block.png`
 
-![Custom VPC](./Screenshots/Assingment_1/VPC_Networking_Setup/Custom_VPC_showing_the_CIDR_block.png)
+![Custom VPC](./Screenshots/Assignment_1/VPC_Networking_Setup/Custom_VPC_showing_the_CIDR_block.png)
 
 - Created `Custom-VPC` with CIDR block `10.0.0.0/16`
 - State: Available
@@ -57,8 +57,8 @@ Created two subnets with non-overlapping CIDR ranges within the VPC.
 - `Pubilc_subnet_with_CIDR_block.png`
 - `Private_subnet_with_CIDR_block.png`
 
-![Public Subnet](./Screenshots/Assingment_1/VPC_Networking_Setup/Pubilc_subnet_with_CIDR_block.png)
-![Private Subnet](./Screenshots/Assingment_1/VPC_Networking_Setup/Private_subnet_with_CIDR_block.png)
+![Public Subnet](./Screenshots/Assignment_1/VPC_Networking_Setup/Pubilc_subnet_with_CIDR_block.png)
+![Private Subnet](./Screenshots/Assignment_1/VPC_Networking_Setup/Private_subnet_with_CIDR_block.png)
 
 | Subnet         | CIDR         | Route Table       |
 | -------------- | ------------ | ----------------- |
@@ -73,7 +73,7 @@ Created and attached an Internet Gateway to enable outbound internet access from
 
 **Screenshot:** `IGW_with_VPC_attcached.png`
 
-![IGW](./Screenshots/Assingment_1/VPC_Networking_Setup/IGW_with_VPC_attcached.png)
+![IGW](./Screenshots/Assignment_1/VPC_Networking_Setup/IGW_with_VPC_attcached.png)
 
 - Created `Assignment1igw`
 - State: **Attached** to `Custom-VPC`
@@ -86,7 +86,7 @@ Deployed a NAT Gateway to allow the private subnet to initiate outbound internet
 
 **Screenshot:** `NAT_gateway_with_elastic_IP.png`
 
-![NAT Gateway](./Screenshots/Assingment_1/VPC_Networking_Setup/NAT_gateway_with_elastic_IP.png)
+![NAT Gateway](./Screenshots/Assignment_1/VPC_Networking_Setup/NAT_gateway_with_elastic_IP.png)
 
 - NAT Gateway: `assignment1-ngw`
 - Elastic IP: `18.132.216.210`
@@ -110,8 +110,8 @@ Created separate route tables for public and private subnets, and associated eac
 
 Routes all outbound traffic through the Internet Gateway.
 
-![Public Route Table](./Screenshots/Assingment_1/Route_Tables/Public_Route_table.png)
-![Public Subnet Association](./Screenshots/Assingment_1/Route_Tables/Public_Route_Subnet_associations.png)
+![Public Route Table](./Screenshots/Assignment_1/Route_Tables/Public_Route_table.png)
+![Public Subnet Association](./Screenshots/Assignment_1/Route_Tables/Public_Route_Subnet_associations.png)
 
 | Destination | Target                | Purpose              |
 | ----------- | --------------------- | -------------------- |
@@ -122,8 +122,8 @@ Routes all outbound traffic through the Internet Gateway.
 
 Routes all outbound traffic through the NAT Gateway.
 
-![Private Route Table](./Screenshots/Assingment_1/Route_Tables/Private_Route_table.png)
-![Private Subnet Association](./Screenshots/Assingment_1/Route_Tables/Private_Route_Subnet_associations.png)
+![Private Route Table](./Screenshots/Assignment_1/Route_Tables/Private_Route_table.png)
+![Private Subnet Association](./Screenshots/Assignment_1/Route_Tables/Private_Route_Subnet_associations.png)
 
 | Destination | Target                | Purpose              |
 | ----------- | --------------------- | -------------------- |
@@ -145,7 +145,7 @@ Created two security groups with least-privilege inbound rules.
 
 Only allows traffic from a specific trusted IP address.
 
-![Public SG](./Screenshots/Assingment_1/SG_rules/Public_EC2_SG_inbound_rules.png)
+![Public SG](./Screenshots/Assignment_1/SG_rules/Public_EC2_SG_inbound_rules.png)
 
 | Type | Protocol | Port | Source     |
 | ---- | -------- | ---- | ---------- |
@@ -156,7 +156,7 @@ Only allows traffic from a specific trusted IP address.
 
 Only allows SSH from the public EC2's security group (Bastion), not from the internet.
 
-![Private SG](./Screenshots/Assingment_1/SG_rules/Private_EC2_SG_inbound_rules.png)
+![Private SG](./Screenshots/Assignment_1/SG_rules/Private_EC2_SG_inbound_rules.png)
 
 | Type | Protocol | Port | Source                               |
 | ---- | -------- | ---- | ------------------------------------ |
@@ -175,12 +175,12 @@ Deployed two EC2 instances, one in each subnet.
 - `First_instance_with_public_subnet.png`
 - `Second_Private_instance_with_private_subnet.png`
 
-![EC2 Instances](./Screenshots/Assingment_1/EC2_instances/EC2_instances_running.png)
+![EC2 Instances](./Screenshots/Assignment_1/EC2_instances/EC2_instances_running.png)
 
 #### Public EC2 (Assignment1EC2 – Bastion Host)
 
-![Public EC2 Details](./Screenshots/Assingment_1/EC2_instances/Public_instance_with_Public_IP.png)
-![Public EC2 Subnet](./Screenshots/Assingment_1/EC2_instances/First_instance_with_public_subnet.png)
+![Public EC2 Details](./Screenshots/Assignment_1/EC2_instances/Public_instance_with_Public_IP.png)
+![Public EC2 Subnet](./Screenshots/Assignment_1/EC2_instances/First_instance_with_public_subnet.png)
 
 - Public IP: `18.170.97.72`
 - Private IP: `10.0.0.252`
@@ -188,7 +188,7 @@ Deployed two EC2 instances, one in each subnet.
 
 #### Private EC2 (PrivateEc2assignment1)
 
-![Private EC2 Subnet](./Screenshots/Assingment_1/EC2_instances/Second_Private_instance_with_private_subnet.png)
+![Private EC2 Subnet](./Screenshots/Assignment_1/EC2_instances/Second_Private_instance_with_private_subnet.png)
 
 - Private IP: `10.0.27.67`
 - Subnet: `PrivateSubnetA`
@@ -213,7 +213,7 @@ chmod 400 CoderCoFirstInstanceKey.pem
 ssh -i CoderCoFirstInstanceKey.pem ec2-user@18.170.97.72
 ```
 
-![SSH First Instance](./Screenshots/Assingment_1/Connectivity_proof/ssh_first_instance_result.png)
+![SSH First Instance](./Screenshots/Assignment_1/Connectivity_proof/ssh_first_instance_result.png)
 
 #### Step 2 – SSH from Bastion into Private EC2
 
@@ -222,7 +222,7 @@ ssh -i CoderCoFirstInstanceKey.pem ec2-user@18.170.97.72
 ssh -i assignment1key.pem ec2-user@10.0.27.67
 ```
 
-![SSH via Bastion](./Screenshots/Assingment_1/Connectivity_proof/ssh_second_instance_using_first_as_bastion.png)
+![SSH via Bastion](./Screenshots/Assignment_1/Connectivity_proof/ssh_second_instance_using_first_as_bastion.png)
 
 #### Step 3 – Verify outbound internet from private EC2 via NAT
 
@@ -230,7 +230,7 @@ ssh -i assignment1key.pem ec2-user@10.0.27.67
 ping google.com
 ```
 
-![Ping Google](./Screenshots/Assingment_1/Connectivity_proof/google_ping_through_bastion.png)
+![Ping Google](./Screenshots/Assignment_1/Connectivity_proof/google_ping_through_bastion.png)
 
 Successfully reached `google.com` from the private EC2, confirming the NAT Gateway is routing outbound traffic correctly.
 
